@@ -2,7 +2,7 @@
 
 <img src="docs/pic_1.jpg" alt="manggo-free-provider" width="480">
 
-Manggo 在近期的更新中移除了无需 key 的翻译服务商，免费用户已经无法免配置 key 使用，不过 Manggo 的翻译服务支持填写自定义地址。
+[Manggo](https://manggo.pylogmon.cn/) 在近期的更新中移除了无需 key 的翻译服务商，免费用户已经无法免配置 key 使用，不过 Manggo 的翻译服务支持填写自定义地址。
 
 这个项目在本地运行一个 HTTP 服务，把 Manggo 发来的请求转发到各家网页版的翻译接口，再把结果按 Manggo 期望的格式返回。
 
