@@ -1,0 +1,6 @@
+bridge.log
+youdao_credential.json
+__pycache__/
+*.pyc
+.DS_Store
+.deps/
