@@ -2,7 +2,7 @@
 
 import shutil
 
-from installer import status, ui
+from installer import manggo, status, ui
 from installer.paths import configured_port, installed_env, target_dir
 from installer.service import (
     copy_sources,
@@ -54,6 +54,9 @@ def install(port=None, proxy=None):
         return False
 
     print("  %s  http://127.0.0.1:%d" % (ui.green("服务已启动"), port))
+    if manggo.available():
+        manggo.configure(port)
+        print("  %s" % ui.green("已自动写入 Manggo 配置"))
     status.show_endpoints(port)
     return True
 
@@ -66,6 +69,8 @@ def uninstall(ask=False):
 
     stop_service(target)
     print()
+    if manggo.available() and manggo.remove():
+        print("  %s" % ui.green("已移除 Manggo 配置"))
     if target.exists():
         shutil.rmtree(target)
         print("  %s" % ui.green("已卸载"))

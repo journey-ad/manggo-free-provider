@@ -1,5 +1,7 @@
 # manggo-free-provider
 
+<img src="docs/pic_1.jpg" alt="manggo-free-provider" width="480">
+
 Manggo 在近期的更新中移除了无需 key 的翻译服务商，免费用户已经无法免配置 key 使用，不过 Manggo 的翻译服务支持填写自定义地址。
 
 这个项目在本地运行一个 HTTP 服务，把 Manggo 发来的请求转发到各家网页版的翻译接口，再把结果按 Manggo 期望的格式返回。
@@ -68,36 +70,29 @@ python3 install.py
 - 端口默认 1188
 - 代理地址留空则使用系统代理
 
+安装完成后自动把配置写入 Manggo。
+
 ## 卸载
 
 ```bash
 python3 install.py
 ```
 
-选择卸载，停止服务并删除开机启动项与安装目录。
+选择卸载，停止服务并删除开机启动项、安装目录与 Manggo 中的对应服务。
 
 ## 服务地址
 
-| 服务 | 地址 | 请求路径 |
+| 服务 | 地址 | 上游接口 |
 |---|---|---|
-| Google | `http://127.0.0.1:1188/google` | `GET/POST /google/language/translate/v2` |
-| Bing | `http://127.0.0.1:1188/bing` | `POST /bing/translate?api-version=3.0` |
-| 有道翻译 | `http://127.0.0.1:1188/youdao` | `POST /youdao/api` |
-| 火山引擎翻译 | `http://127.0.0.1:1188/volcengine` | `POST /volcengine` |
-| DeepLX | `http://127.0.0.1:1188/deeplx` | `POST /deeplx/translate`、`POST /deeplx/<后端>/translate` |
+| Google | `http://127.0.0.1:1188/google` | translate.google.com |
+| Bing | `http://127.0.0.1:1188/bing` | edge.microsoft.com |
+| 有道翻译 | `http://127.0.0.1:1188/youdao` | dict-trans.youdao.com |
+| 火山引擎翻译 | `http://127.0.0.1:1188/volcengine` | translate.volcengine.com |
+| DeepLX | `http://127.0.0.1:1188/deeplx` | 按指定后端转发 |
 
 在 Manggo 的服务设置里填对应地址，凭据字段任意填写即可。
 
 DeepLX 接口可以指定后端，未指定时按 google、bing、volcengine 的顺序尝试。
-
-## 后端
-
-| 后端 | 上游接口 |
-|---|---|
-| google | translate.google.com |
-| bing | edge.microsoft.com |
-| volcengine | translate.volcengine.com |
-| youdao | dict-trans.youdao.com |
 
 ## 测试
 
